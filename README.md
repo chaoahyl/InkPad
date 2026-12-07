@@ -98,10 +98,10 @@ kxbuild run InkPad.xcodeproj --json
 
 | 集 | 内容 | 新建 | 改动 |
 | --- | --- | --- | --- |
-| 01 | 从 UIKit 启动 SwiftUI，把画布包进 SwiftUI | `ContentView.swift`、`UIKit/CanvasView.swift` | `SceneDelegate.swift`；删掉 `ViewController.swift` 和 `Main.storyboard` |
-| 02 | 系统工具栏、撤销重做、方格纸 | `UIKit/ToolCanvasView.swift`、`UIKit/CanvasModel.swift`、`Models/PaperStyle.swift`、`Views/Components/PaperBackground.swift`、`Views/Components/FloatingToolbar.swift`、`Views/Drawing/DrawingPage.swift` | `CanvasView.swift` 改用 `CanvasModel` |
+| 01 | 从 UIKit 启动 SwiftUI，把画布包进 SwiftUI | `ContentView.swift`、`UIKit/CanvasView.swift` | `SceneDelegate.swift` 用 `UIHostingController` 显示 `ContentView`；`Info.plist` 删掉 `UISceneStoryboardFile`；工程设置改显示名、只留竖屏、加 `DEVELOPMENT_LANGUAGE`、清空主 Storyboard；删掉 `ViewController.swift` 和 `Main.storyboard` |
+| 02 | 系统工具栏、撤销重做、方格纸 | `UIKit/ToolCanvasView.swift`、`UIKit/CanvasModel.swift`、`Models/PaperStyle.swift`、`Views/Components/PaperBackground.swift`、`Views/Components/FloatingToolbar.swift`、`Views/Drawing/DrawingPage.swift` | `CanvasView.swift` 换成 `ToolCanvasView`、改用 `CanvasModel`；`ContentView.swift` 换成 `DrawingPage` |
 | 03 | 签名板：透明 PNG、存相册、分享 | `Services/ExportLayout.swift`、`Services/DrawingExporter.swift`、`Services/Haptics.swift`、`UIKit/PhotoSaver.swift`、`UIKit/ShareSheet.swift`、`Views/Components/Checkerboard.swift`、`Views/Signature/SignaturePage.swift` | `ContentView.swift` 改成 TabView；构建设置加相册权限说明 |
-| 04 | 作品保存、作品网格、25 项测试 | `Models/Artwork.swift`、`Stores/ArtworkStore.swift`、`Views/Gallery/ArtworkCell.swift`、`Views/Gallery/GalleryPage.swift`、`Tests/` | `ExportLayout` 加 `fitScale`，`DrawingExporter` 加缩略图，`SceneDelegate` 注入 `ArtworkStore` |
+| 04 | 作品保存、作品网格、25 项测试 | `Models/Artwork.swift`、`Stores/ArtworkStore.swift`、`Views/Gallery/ArtworkCell.swift`、`Views/Gallery/GalleryPage.swift`、`Tests/` | `ExportLayout` 加 `fitScale`，`DrawingExporter` 加缩略图，`SceneDelegate` 注入 `ArtworkStore`，`DrawingPage` 能传入笔画、加完成按钮，`ContentView.swift` 换成作品 / 签名两页 |
 | 05 | UIKit 页面里嵌 SwiftUI | `UIKit/DrawingViewController.swift`、`UIKit/DrawingScreen.swift` | `GalleryPage` 改用 `DrawingScreen`；删掉 02 写的 `DrawingPage.swift`（它的三层布局改由 `DrawingViewController` 实现） |
 
 ## 验证
