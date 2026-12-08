@@ -102,7 +102,7 @@ kxbuild run InkPad.xcodeproj --json
 | 02 | 系统工具栏、撤销重做、方格纸 | `UIKit/ToolCanvasView.swift`、`UIKit/CanvasModel.swift`、`Models/PaperStyle.swift`、`Views/Components/PaperBackground.swift`、`Views/Components/FloatingToolbar.swift`、`Views/Drawing/DrawingPage.swift` | `CanvasView.swift` 换成 `ToolCanvasView`、改用 `CanvasModel`；`ContentView.swift` 换成 `DrawingPage` |
 | 03 | 签名板：透明 PNG、存相册、分享 | `Services/ExportLayout.swift`、`Services/DrawingExporter.swift`、`Services/Haptics.swift`、`UIKit/PhotoSaver.swift`、`UIKit/ShareSheet.swift`、`Views/Components/Checkerboard.swift`、`Views/Signature/SignaturePage.swift` | `ContentView.swift` 改成 TabView；构建设置加相册权限说明 |
 | 04 | 作品保存、作品网格、25 项测试 | `Models/Artwork.swift`、`Stores/ArtworkStore.swift`、`Views/Gallery/ArtworkCell.swift`、`Views/Gallery/GalleryPage.swift`、`Tests/` | `ExportLayout` 加 `fitScale`，`DrawingExporter` 加缩略图，`SceneDelegate` 注入 `ArtworkStore`，`DrawingPage` 能传入笔画、加完成按钮，`ContentView.swift` 换成作品 / 签名两页 |
-| 05 | UIKit 页面里嵌 SwiftUI | `UIKit/DrawingViewController.swift`、`UIKit/DrawingScreen.swift` | `GalleryPage` 改用 `DrawingScreen`；删掉 02 写的 `DrawingPage.swift`（它的三层布局改由 `DrawingViewController` 实现） |
+| 05 | UIKit 页面里嵌 SwiftUI，换上新图标 | `UIKit/DrawingViewController.swift`、`UIKit/DrawingScreen.swift` | `GalleryPage` 改用 `DrawingScreen`；删掉 02 写的 `DrawingPage.swift`（它的三层布局改由 `DrawingViewController` 实现）；右键根目录的 `InkPad-AppIcon-1024.png` 选「KXBuild：用图片设为应用图标」，写进 `Assets.xcassets/AppIcon.appiconset` |
 
 ## 验证
 
