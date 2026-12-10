@@ -92,7 +92,10 @@ kxbuild run InkPad.xcodeproj --json
 
 ## 视频教程
 
-这个项目配有 B 站视频系列「随手画实战」（5 集），一步一步用 KXBuild 从新建项目做到完成。
+这个项目配有视频系列「随手画实战」（5 集），一步一步用 KXBuild 从新建项目做到完成。第 1 集：
+
+- B 站：<https://www.bilibili.com/video/BV1SU1Qz8Ezu>
+- YouTube（英文配音）：<https://youtu.be/PfMNkcnMwQg>
 
 仓库里是最终版本。跟着视频做的时候，可以按下表找到每一集新建或改动的文件：
 
@@ -107,3 +110,7 @@ kxbuild run InkPad.xcodeproj --json
 ## 验证
 
 数据逻辑测试不构建 App，直接在 Linux / WSL 上用 Swift 运行，见 [Tests/README.md](Tests/README.md)。
+
+## 许可证
+
+[MIT](LICENSE)
